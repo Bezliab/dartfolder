@@ -1,0 +1,9 @@
+name: dart_bank_app
+description: A simple Dart CLI bank app with decimal.
+version: 1.0.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  decimal: ^2.3.2

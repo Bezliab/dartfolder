@@ -1,0 +1,28 @@
+{
+  "roots": [
+    "dart_bank_app"
+  ],
+  "packages": [
+    {
+      "name": "dart_bank_app",
+      "version": "1.0.0",
+      "dependencies": [
+        "decimal"
+      ],
+      "devDependencies": []
+    },
+    {
+      "name": "decimal",
+      "version": "2.3.3",
+      "dependencies": [
+        "rational"
+      ]
+    },
+    {
+      "name": "rational",
+      "version": "2.2.3",
+      "dependencies": []
+    }
+  ],
+  "configVersion": 1
+}

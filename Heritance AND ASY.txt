@@ -1,0 +1,497 @@
+In Heritance we have:
+
+Inheritance Of Constructor, Super, Polymorphism, Static, Enum, 
+Abstract Class, Interface, Mixin, Factory Constructor and Generic in Dart
+
+
+Concept				Purpose					Keyword
+Inheritance Constructor		Reuse base constructor			super(name)
+Super				Access parent method/constructor	super.method()
+Polymorphism			One interface, many forms		override
+Static				Shared property/method of class		static
+Enum				Fixed list of constant values		enum
+Abstract Class			Common contract, no instantiation	abstract
+Interface			Implement multiple behaviors		implements
+Mixin				Code reuse across classes		mixin / with
+Factory Constructor		Control object creation			factory
+Generic				Type-safe and flexible structures	<T>
+
+
+Examples on how to use them
+
+
+Inheritance of Constructors 
+
+In Dart, subclasses do not inherit constructors from their superclasses. 
+However, a subclass constructor must call one of the superclass's constructors. 
+
+If the superclass has an unnamed (default) constructor with no arguments, it's called implicitly. 
+
+Otherwise, you must explicitly call a superclass constructor using super() or super.namedConstructor().
+
+Example:
+
+class Vehicle {
+  String type;
+  Vehicle(this.type);
+  Vehicle.named(this.type, String color) {
+    print("Named Vehicle constructor: $type, $color");
+  }
+}
+
+class Car extends Vehicle {
+  Car(String type) : super(type); // Calling the unnamed super constructor
+  Car.sportsCar() : super.named('Sports Car', 'Red'); // Calling a named super constructor
+}
+
+void main() {
+  var myCar = Car('Sedan');
+  print(myCar.type); // Output: Sedan
+  var sportsCar = Car.sportsCar(); 
+}
+
+// Output: Named Vehicle constructor: Sports Car, Red
+
+
+
+
+Super 
+
+The super keyword in Dart is used to refer to the immediate parent (superclass). 
+
+It's primarily used in two scenarios: to call the superclass's constructor 
+from a subclass constructor, and to call a superclass's method or access 
+its properties that might be overridden in the subclass.
+
+Example:
+
+
+class Animal {
+  void makeSound() {
+    print("Animal makes a sound");
+  }
+}
+
+class Dog extends Animal {
+  @override
+  void makeSound() {
+    super.makeSound(); // Calling the superclass method
+    print("Dog barks");
+  }
+}
+
+void main() {
+  var myDog = Dog();
+  myDog.makeSound();
+  // Output:
+  // Animal makes a sound
+  // Dog barks
+}
+
+
+
+Polymorphism 
+Polymorphism (meaning "many forms") in Dart allows objects of different 
+classes to be treated as objects of a common superclass or interface. 
+This enables you to write more flexible and reusable code. It's primarily achieved through method overriding and interfaces/abstract classes.
+
+Example:
+
+abstract class Shape {
+  void draw();
+}
+
+class Circle implements Shape {
+  @override
+  void draw() {
+    print("Drawing a circle");
+  }
+}
+
+class Square implements Shape {
+  @override
+  void draw() {
+    print("Drawing a square");
+  }
+}
+
+void main() {
+  Shape myShape1 = Circle(); // Circle object treated as Shape
+  Shape myShape2 = Square(); // Square object treated as Shape
+
+  myShape1.draw(); // Output: Drawing a circle
+  myShape2.draw(); // Output: Drawing a square
+}
+
+
+Static The static keyword in Dart is used to declare class-level members 
+(variables and methods) that belong to the class itself, rather than to 
+any specific instance of the class. You access static members directly using
+ the class name, without creating an object.
+
+Example:
+
+
+class MathUtils {
+  static const double PI = 3.14159; // Static constant variable
+
+  static double add(double a, double b) { // Static method
+    return a + b;
+  }
+}
+
+void main() {
+  print(MathUtils.PI); // Accessing static variable
+  print(MathUtils.add(5, 3)); // Calling static method
+  // Output:
+  // 3.14159
+  // 8.0
+}
+
+
+Enum 
+An enum (enumeration) in Dart is a special type used to define a 
+fixed number of named constant values. They make your code more 
+readable and prevent errors by restricting a variable to a predefined set of values.
+
+Example:
+
+enum Day {
+  monday,
+  tuesday,
+  wednesday,
+  thursday,
+  friday,
+  saturday,
+  sunday
+}
+
+void main() {
+  Day today = Day.wednesday;
+
+  if (today == Day.wednesday) {
+    print("It's hump day!");
+  }
+
+ print(Day.values); // Output: [Day.monday, Day.tuesday, Day.wednesday, Day.thursday, Day.friday, Day.saturday, Day.sunday]
+  print(today.index); // Output: 2 (index of wednesday)
+}
+
+
+Abstract Class 
+
+An abstract class in Dart is a class that cannot be instantiated directly. 
+
+It's designed to be inherited by other classes, providing a blueprint for their behavior. 
+
+Abstract classes can contain both abstract methods (without an implementation) and concrete methods (with an implementation).
+
+Example:
+
+abstract class Appliance {
+  void turnOn(); // Abstract method
+
+  void plugIn() { // Concrete method
+    print("Appliance plugged in.");
+  }
+}
+
+class Refrigerator extends Appliance {
+  @override
+  void turnOn() {
+    print("Refrigerator is cooling.");
+  }
+}
+
+void main() {
+  // Appliance myAppliance = Appliance(); // Error: Cannot instantiate abstract class
+  var myRefrigerator = Refrigerator();
+  myRefrigerator.plugIn();
+  myRefrigerator.turnOn();
+  // Output:
+  // Appliance plugged in.
+  // Refrigerator is cooling.
+}
+
+
+
+
+Interface 
+
+In Dart, there isn't a dedicated interface keyword. 
+
+Instead, every class implicitly defines an interface. When a class implements another class, 
+it must provide a concrete implementation for all the methods and properties of the implemented class's interface. This promotes code reusability and adherence to contracts.
+
+Example:
+
+
+class Logger {
+  void log(String message) {
+    print("Log: $message");
+  }
+}
+
+class FileLogger implements Logger {
+  @override
+  void log(String message) {
+    print("Logging to file: $message");
+  }
+}
+
+class ConsoleLogger implements Logger {
+  @override
+  void log(String message) {
+    print("Logging to console: $message");
+  }
+}
+
+void main() {
+  Logger fileLogger = FileLogger();
+  Logger consoleLogger = ConsoleLogger();
+
+  fileLogger.log("This is a file log.");
+  consoleLogger.log("This is a console log.");
+  // Output:
+  // Logging to file: This is a file log.
+  // Logging to console: This is a console log.
+}
+
+
+Mixin 
+
+A mixin in Dart is a way of reusing code in multiple class hierarchies. 
+
+It allows you to add a set of functionalities to a class without extending it 
+(single inheritance limitation). You use the with keyword to apply a mixin to a class.
+
+Example:
+
+mixin Flyable {
+  void fly() {
+    print("I can fly!");
+  }
+}
+
+mixin Swimmable {
+  void swim() {
+    print("I can swim!");
+  }
+}
+
+class Duck with Flyable, Swimmable {}
+class Plane with Flyable {}
+
+void main() {
+  var myDuck = Duck();
+  myDuck.fly();
+  myDuck.swim();
+
+  var myPlane = Plane();
+  myPlane.fly();
+  
+// Output:
+  // I can fly!
+  // I can swim!
+  // I can fly!
+}
+
+
+
+Factory Constructor A factory constructor in Dart is a 
+constructor that doesn't always create new instances of its class. 
+
+Instead, it can return an existing instance from a cache, return an 
+
+instance of a subclass, or even return null. They are declared using the factory keyword.
+
+Example:
+
+class Logger {
+  static final Map<String, Logger> _cache = <String, Logger>{};
+
+  final String name;
+
+  factory Logger(String name) {
+    if (_cache.containsKey(name)) {
+      return _cache[name]!;
+    } else {
+      final logger = Logger._internal(name);
+      _cache[name] = logger;
+      return logger;
+    }
+  }
+
+  Logger._internal(this.name); // Private named constructor
+
+  void log(String message) {
+    print("[$name] $message");
+  }
+}
+
+void main() {
+  var logger1 = Logger('App');
+  var logger2 = Logger('App');
+  var logger3 = Logger('Database');
+
+  print(identical(logger1, logger2)); // Output: true (same instance)
+  print(identical(logger1, logger3)); // Output: false (different instances)
+
+  logger1.log("First message.");
+  logger3.log("DB message.");
+  // Output:
+  // [App] First message.
+  // [Database] DB message.
+}
+
+
+Generic
+Generics in Dart allow you to write code that works with various 
+types without sacrificing type safety or performance. 
+
+They enable you to define classes, methods, and functions that operate 
+on types that are specified when the code is used, rather than when it's written.
+
+Example:
+
+class Box<T> { // Generic class with type parameter T
+  T content;
+
+  Box(this.content);
+
+  T getContent() {
+    return content;
+  }
+}
+
+void printList<E>(List<E> list) { // Generic function with type parameter E
+  for (var item in list) {
+    print(item);
+  }
+}
+
+void main() {
+  var intBox = Box<int>(123);
+  print(intBox.getContent()); // Output: 123
+
+  var stringBox = Box<String>("Hello Generics");
+  print(stringBox.getContent()); // Output: Hello Generics
+
+  List<String> names = ['Alice', 'Bob', 'Charlie'];
+  printList(names);
+  
+// Output:
+  // Alice
+  // Bob
+  // Charlie
+}
+
+
+
+
+
+
+
+Asynchronous Programming 
+
+- Future 
+- Async and Await and
+- Stream 
+
+
+Asynchronous Programming 
+
+is a way of writing code that allows a program to do multiple tasks at the same time. 
+Time consuming operations like fetching data from the internet, writing to a 
+database, reading from a file, and downloading a file can 
+be performed without blocking the main thread of execution.
+
+
+Synchronous Programming
+In Synchronous programming, the program is executed line by line, one at a time.
+Synchronous operation means a task that needs to be solved before proceeding to the next one.
+
+Example Of Synchronous Programming
+
+void main() {
+  print("First Operation"); 
+  print("Second Big Operation"); 
+  print("Third Operation"); 
+  print("Last Operation"); 
+}
+
+o/p
+
+First Operation
+Second Big Operation
+Third Operation
+Last Operation
+
+
+Note: it will print line by line. Let’s suppose Second Big Operation takes 3 seconds to load 
+then Third Operation and Last Operation need to wait for 3 seconds. 
+
+To solve this issue then we have asynchronous programming 
+
+
+
+
+Asynchronous Programming
+In Asynchronous programming, program execution continues to the next 
+line without waiting to complete other work. It simply means, Don’t wait. 
+
+It represents the task that doesn’t need to solve before proceeding to the next one.
+
+Note: Asynchronous Programming improves the responsiveness of the program.
+
+
+Example Of Asynchronous Programming
+void main() {
+  print("First Operation");   
+  Future.delayed(Duration(seconds:3),()=>print('Second Big Operation'));
+  print("Third Operation"); 
+  print("Last Operation"); 
+}
+ 
+o/p
+
+First Operation
+Third Operation
+Last Operation
+Second Big Operation
+
+Note:
+It will print Second Big Operation at last. It is taking 3 seconds to load 
+and Third Operation and Last Operation don’t need to wait for 3 seconds. 
+
+This is the problem solved by Asynchronous Programming. 
+
+A Future represents a value that is not yet available.
+
+
+Why We Need Asynchronous
+To Fetch Data From Internet,
+To Write Something to Database,
+To execute a long-time consuming task,
+To Read Data From File, and
+To Download File etc.
+
+Such asynchronous operations usually take a long time to complete, 
+so it usually provide results in the form of a Future. 
+
+If the result has multiple parts, then it provides as a Stream. 
+
+Note: To Perform asynchronous operations in dart we can use the Future class 
+and the async and await keywords. We will learn Future, Async, 
+and Await later in this guide.
+
+
+Important Terms for Synchronous and Asynchronous 
+
+Synchronous operation blocks other operations from running until it completes.
+
+Synchronous function only perform a synchronous operation.
+
+Asynchronous operation allows other operations to run before it completes.
+
+Asynchronous function performs at least one asynchronous operation and can also perform synchronous operations.
